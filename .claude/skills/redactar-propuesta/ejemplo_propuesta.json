@@ -1,0 +1,94 @@
+{
+  "cliente": {
+    "empresa": "Acme Corp S.A.",
+    "contacto": "María González (Head of Data)",
+    "email": "maria.gonzalez@acme.com"
+  },
+  "proyecto": {
+    "titulo": "Modernización del stack analítico — migración a Snowflake + dbt",
+    "fecha": "2026-04-21",
+    "ref": "PROP-2026-0001"
+  },
+  "resumen_ejecutivo": "Acme Corp necesita consolidar sus fuentes transaccionales en un data warehouse moderno que habilite analítica de autoservicio y reduzca el tiempo de respuesta del equipo de Data. Propongo una migración en 3 fases a Snowflake + dbt + Airflow, con entrega incremental de dominios priorizados por impacto en negocio, durante 12 semanas.",
+  "contexto": "Hoy Acme opera con un warehouse legacy en PostgreSQL on-premise, poblado por jobs ad-hoc que corren en cron. El equipo de BI depende de pedidos por ticket al equipo de Data para incorporar nuevas métricas, con un lead time promedio de 2 semanas. El crecimiento de fuentes (Shopify, Zendesk, Stripe, eventos de app) excedió la capacidad del esquema actual y los tiempos de query penalizan los dashboards críticos de ventas.",
+  "objetivos": [
+    "Consolidar las 6 fuentes priorizadas (Shopify, Stripe, Zendesk, eventos, ERP, CRM) en Snowflake con cargas incrementales confiables.",
+    "Modelar el dominio de ventas e ingresos en dbt con tests de calidad y documentación auto-generada.",
+    "Habilitar analítica de autoservicio al equipo de BI con tiempos de query < 5s en dashboards principales.",
+    "Dejar el stack operable por el equipo interno: runbooks, CI/CD de dbt, y monitoreo de pipelines."
+  ],
+  "alcance": {
+    "incluye": [
+      "Diseño de arquitectura target (Snowflake + Fivetran/Airbyte + dbt + Airflow).",
+      "Implementación de ingestas incrementales para las 6 fuentes priorizadas.",
+      "Modelado dimensional del dominio Ventas + Ingresos en dbt (staging, intermediate, marts).",
+      "Tests de calidad (unique, not_null, relationships, freshness) y documentación dbt docs.",
+      "CI/CD: GitHub Actions para lint, test, y deploy de dbt a prod.",
+      "Runbooks operativos y 2 sesiones de handoff al equipo de Data de Acme."
+    ],
+    "no_incluye": [
+      "Migración de los dashboards existentes (se entregan las tablas; la reescritura queda a cargo del equipo de BI).",
+      "Gobernanza de datos end-to-end (catálogo, lineage extendido, masterdata).",
+      "Soporte 24/7 post go-live (disponible como retainer separado).",
+      "Modelado de dominios no priorizados (Logística, RRHH, Marketing Spend)."
+    ]
+  },
+  "enfoque": [
+    {
+      "titulo": "Discovery y arquitectura target",
+      "descripcion": "Entrevistas con stakeholders de Data, BI y Finanzas. Inventario de fuentes, relevamiento de SLAs y documentación del modelo actual. Entregable: documento de arquitectura target con decisiones justificadas y ADRs."
+    },
+    {
+      "titulo": "Ingesta y landing en Snowflake",
+      "descripcion": "Implementación de conectores (Fivetran para SaaS, Airbyte self-hosted para fuentes internas). Schemas raw/landing por fuente, con políticas de retención. Validación de volumen y freshness contra fuente."
+    },
+    {
+      "titulo": "Modelado y dbt",
+      "descripcion": "Modelado dimensional siguiendo Kimball: staging layer 1:1 con fuente, intermediate para lógica reusable, marts por dominio. Tests de calidad automatizados. dbt docs publicado en GitHub Pages interno."
+    },
+    {
+      "titulo": "Orquestación, CI/CD y handoff",
+      "descripcion": "Airflow DAGs para orquestar ingestas + dbt run. CI/CD en GitHub Actions. Runbooks de recuperación ante fallas típicas. Sesiones de handoff al equipo interno con transferencia de ownership."
+    }
+  ],
+  "timeline": [
+    {
+      "fase": "1. Discovery y arquitectura",
+      "duracion": "2 semanas",
+      "entregable": "Documento de arquitectura target + ADRs + plan de migración"
+    },
+    {
+      "fase": "2. Ingesta fuentes",
+      "duracion": "4 semanas",
+      "entregable": "6 fuentes aterrizadas en Snowflake con cargas incrementales"
+    },
+    {
+      "fase": "3. Modelado dbt",
+      "duracion": "4 semanas",
+      "entregable": "Marts de Ventas + Ingresos, tests, documentación"
+    },
+    {
+      "fase": "4. Orquestación y handoff",
+      "duracion": "2 semanas",
+      "entregable": "Airflow en prod, CI/CD activo, runbooks, equipo capacitado"
+    }
+  ],
+  "inversion": {
+    "modalidad": "fixed_price",
+    "monto": "USD 38.400 + IVA",
+    "condiciones": "Facturación en 3 hitos: 30% al firmar (kickoff), 40% al cierre de fase 2, 30% contra entrega final. Plazo de pago: 15 días desde emisión. Pago en USD o equivalente en ARS al tipo de cambio MEP del día de emisión."
+  },
+  "supuestos": [
+    "Acme provee accesos a las 6 fuentes de datos dentro de la primera semana del proyecto.",
+    "Existe un equipo interno de Data con al menos 1 persona disponible 25% del tiempo para acompañar el discovery y el handoff.",
+    "Snowflake y Fivetran son adquiridos y facturados directamente por Acme (no forman parte de esta propuesta).",
+    "Horario de trabajo: GMT-3 (Argentina), con reuniones sincrónicas máximas de 4hs/semana."
+  ],
+  "proximos_pasos": [
+    "Acme confirma recepción de la propuesta y agenda una reunión de Q&A (30 min).",
+    "Ajuste final de alcance o pricing si corresponde.",
+    "Firma de acuerdo marco + orden de compra del hito 1.",
+    "Kickoff: fecha objetivo a 2 semanas de la firma."
+  ],
+  "notas": "Esta propuesta tiene validez de 30 días desde la fecha de emisión. Disponible para reunión de clarificación a coordinar por mail."
+}
