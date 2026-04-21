@@ -1,1 +1,1 @@
-# prueba
+# Repositorio para cursos Claude code
